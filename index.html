@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secretaría de Verificación Conductual</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="seal-wrapper">
+        <img src="img/logo.png" alt="Escudo oficial" class="seal-img" id="loginLogo" />
+      </div>
+      <p class="login-kicker">Gobierno Federal de la Amistad</p>
+      <h1>Acceso Restringido</h1>
+      <p class="login-text">
+        Sistema reservado para personal autorizado de la
+        Secretaría de Verificación Conductual y Asuntos Therian.
+      </p>
+
+      <form id="loginForm" class="login-form">
+        <label for="password">Contraseña de acceso</label>
+        <div class="password-wrapper">
+        <input
+            type="password"
+            id="password"
+            placeholder="Ingrese contraseña"
+            autocomplete="off"
+        />
+        <button type="button" id="togglePassword" class="toggle-password">
+
+        <!-- OJO -->
+        <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+
+        <!-- OJO TACHADO -->
+        <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"
+            style="display:none">
+            <path d="M17.94 17.94A10.94 10.94 0 0112 20c-7 0-11-8-11-8a21.77 21.77 0 015.06-6.94"/>
+            <path d="M1 1l22 22"/>
+            <path d="M9.53 9.53A3 3 0 0012 15a3 3 0 002.47-5.47"/>
+            <path d="M14.12 14.12L9.88 9.88"/>
+        </svg>
+
+        </button>
+        </div>
+        <button type="submit">Ingresar al expediente</button>
+        <p id="loginMessage" class="login-message"></p>
+      </form>
+
+        <p id="secretHint" class="secret-hint" hidden>
+        Pista de acceso: empieza con <strong>Mady</strong>, incluye una palabra sospechosa y termina con <strong>123</strong>, cada palabra empieza con <strong>mayúscula</strong>.
+        </p>
+
+    </div>
+  </section>
+
+  <!-- LOADING SCREEN -->
+  <section id="loadingScreen" class="loading-screen hidden-screen">
+    <div class="loading-card">
+      <p class="loading-kicker">Acceso concedido</p>
+      <h2>Verificando credenciales federales...</h2>
+
+      <div class="loading-progress">
+        <div id="loadingBar" class="loading-bar"></div>
+      </div>
+
+      <p id="loadingText" class="loading-text">
+        Inicializando protocolo de seguridad...
+      </p>
+
+      <div class="terminal-mini">
+        <p>> Conectando con la base de datos de rarezas...</p>
+        <p>> Consultando Registro Nacional Therian...</p>
+        <p>> Revisando antecedentes de negación...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SITE -->
+  <div id="mainSite">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <img src="img/logo.png" alt="Escudo oficial" class="logo-img" />
+        <div class="gov-text">
+          <small>Gobierno Federal de la Amistad</small>
+          <h1>Secretaría de Verificación Conductual y Asuntos Therian</h1>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrapper">
+      <div class="classified-banner">
+        <span>⚠ DOCUMENTO CLASIFICADO</span>
+        <span>ACCESO AUTORIZADO</span>
+        <span>CASO THR-047-A</span>
+      </div>
+
+      <div id="therianAlert" class="therian-alert" hidden>
+        ⚠ ALERTA DEL SISTEMA ⚠
+        EL SUJETO INVESTIGADO INTENTA ACCEDER AL EXPEDIENTE
+      </div>
+
+      <div class="notice">
+        Sitio informativo de carácter estrictamente oficial, serio, respetable y nada inventado.
+      </div>
+
+      <section class="hero">
+        <div>
+          <div class="badge">Expediente reservado • Caso THR-047-A</div>
+          <h2>Procedimiento extraordinario de evaluación ciudadana</h2>
+          <p>
+            Tras múltiples reportes, comentarios sospechosos y antecedentes de conducta
+            extrañamente animalística, esta secretaría ha iniciado una investigación formal
+            sobre la ciudadana:
+            <strong id="nombreObjetivo">Madyson</strong>.
+          </p>
+          <p>
+            El presente portal permite consultar el estado del expediente, el análisis biomístico
+            y la resolución preliminar emitida por las autoridades competentes en materia de
+            comportamientos raritos.
+          </p>
+
+          <div class="btns">
+            <button class="btn-primary" id="scanBtn">Iniciar evaluación oficial</button>
+            <button class="btn-secondary" id="appealBtn">Solicitar apelación</button>
+            <button class="btn-danger" id="downloadBtn">Descargar dictamen</button>
+          </div>
+        </div>
+
+        <div class="hero-box">
+          <h3>Resumen ejecutivo del caso</h3>
+          <ul>
+            <li>Expresión sospechosa registrada tiempo atrás.</li>
+            <li>Negación constante de los hechos.</li>
+            <li>Compatibilidad conductual con especie no determinada.</li>
+            <li>Historial de edits comprometedores en posesión de la parte denunciante.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h3>Indicios recabados por la autoridad</h3>
+          <ul class="list">
+            <li>Comentario antiguo que activó protocolo de vigilancia.</li>
+            <li>Actitudes extrañas al ser cuestionada directamente.</li>
+            <li>Probable conexión emocional con criatura silvestre no especificada.</li>
+            <li>Capacidad extrema de enojarse cuando se menciona el tema.</li>
+            <li>Intentos reiterados de desmentir la acusación, aumentando la sospecha.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Clasificación de riesgo conductual</h3>
+          <ul class="list">
+            <li>Nivel de negación: 99%</li>
+            <li>Probabilidad de arderse: 100%</li>
+            <li>Índice de comportamiento sospechoso: 94%</li>
+            <li>Capacidad de reclamar: ilimitada</li>
+            <li>Compatibilidad therian preliminar: confidencial hasta completar escaneo</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h3>Escáner nacional de rasgos therian</h3>
+          <p class="section-text">
+            Oprima el botón para ejecutar el protocolo de análisis automatizado. El sistema verificará
+            antecedentes, expresiones, señales de instinto salvaje y resistencia al bullying amistoso.
+          </p>
+
+          <div class="scan-box">
+            <div class="progress">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="log" id="logText">Sistema en espera de instrucciones.</div>
+
+            <div class="result" id="resultado">
+              <h4>Resolución preliminar emitida</h4>
+              <p><strong>Ciudadana evaluada:</strong> Madyson</p>
+              <p><strong>Compatibilidad therian detectada:</strong> 94.7%</p>
+              <p><strong>Estatus jurídico:</strong> Altamente sospechosa</p>
+              <p>
+                <strong>Observación oficial:</strong> Aunque la ciudadana niegue los cargos,
+                el sistema detectó patrones raritos difíciles de justificar.
+              </p>
+              <p>
+                <strong>Medida correctiva:</strong> Seguir siendo molestada de manera periódica
+                por la parte denunciante.
+              </p>
+              <div class="stamp">Confirmada</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card terminal-card">
+          <h3>Consola de actividad institucional</h3>
+          <div id="terminalLogs" class="terminal-logs">
+            <p>> Sistema en línea.</p>
+            <p>> Esperando instrucciones del operador.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card spacing-top">
+        <h3>Material probatorio reservado</h3>
+
+        <div class="gallery">
+          <div class="photo">
+            <img src="img/edit1.jpg" alt="Evidencia 1" />
+            <p>Evidencia A-1: registro visual alterado con fines de investigación.</p>
+                <button class="inspect-btn" onclick="inspectEvidence('img/edit1.jpg')">
+                    Inspeccionar evidencia
+                </button>
+          </div>
+
+          <div class="photo">
+            <img src="img/edit2.png" alt="Evidencia 2" />
+            <p>Evidencia A-2: análisis iconográfico de rasgos sospechosos.</p>
+            <button class="inspect-btn" onclick="inspectEvidence('img/edit2.png')">
+                Inspeccionar evidencia
+            </button>            
+          </div>
+
+          <div class="photo">
+            <img src="img/edit3.png" alt="Evidencia 3" />
+            <p>Evidencia A-3: posible confirmación por medios absolutamente cuestionables.</p>
+            <button class="inspect-btn" onclick="inspectEvidence('img/edit3.png')">
+                Inspeccionar evidencia
+            </button>            
+          </div>
+
+          <div class="photo">
+            <img src="img/edit4.jpg" alt="Evidencia 4" />
+            <p>Evidencia A-4: proyección de comportamiento no-humano.</p>
+            <button class="inspect-btn" onclick="inspectEvidence('img/edit4.jpg')">
+                Inspeccionar evidencia
+            </button>            
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        Documento emitido por la Secretaría de Verificación Conductual y Asuntos Therian.
+        Cualquier intento de apelación podrá ser ignorado sin previo aviso.
+      </p>
+    </main>
+  </div>
+
+  <!-- APPEAL MODAL -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h3>Solicitud de apelación recibida</h3>
+      <p>
+        Su recurso fue turnado al Departamento Nacional de Negación y Pataleo.
+        Después de revisar el caso durante 0.3 segundos, se determinó que la apelación
+        carece de fundamentos, dignidad y credibilidad.
+      </p>
+      <p><strong>Resultado:</strong> apelación rechazada.</p>
+      <button class="btn-primary" id="closeModalBtn">Entendido</button>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD MODAL -->
+  <div class="modal" id="downloadModal">
+    <div class="modal-content">
+      <h3>Descarga interceptada</h3>
+      <p>
+        El dictamen fue retenido por la Unidad Especial de Ardidez Preventiva.
+      </p>
+      <p><strong>Conclusión:</strong> Madyson sigue siendo altamente sospechosa.</p>
+      <button class="btn-primary" id="closeDownloadBtn">Aceptar humillación</button>
+    </div>
+  </div>
+
+    <!-- VISOR DE EVIDENCIA -->
+    <div id="evidenceViewer" class="evidence-viewer">
+    <button class="close-evidence" onclick="closeEvidence()">✕</button>
+
+    <div class="evidence-content">
+        <div class="evidence-header">
+        <span>EVIDENCIA CONFIDENCIAL</span>
+        <span>CASO: THR-047-A</span>
+        <span>SUJETO: MADYSON</span>
+        </div>
+        <img id="evidenceImage" src="" alt="Evidencia ampliada">
+    </div>
+    </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
