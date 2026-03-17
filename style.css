@@ -850,3 +850,97 @@ body.therian-mode {
   text-align: center;
   animation: fadeInUp 0.35s ease;
 }
+
+.music-player {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.music-cover-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.music-cover {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 26px rgba(0, 0, 0, 0.15);
+}
+
+.music-kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--danger-dark);
+}
+
+.music-info h4 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  color: var(--primary);
+}
+
+.music-artist {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.music-progress-wrapper {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.music-progress-wrapper span {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+#musicProgress {
+  width: 100%;
+  cursor: pointer;
+}
+
+.music-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.music-controls button {
+  min-width: 64px;
+}
+
+@media (max-width: 860px) {
+  .music-player {
+    grid-template-columns: 1fr;
+  }
+
+  .music-info h4 {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .music-kicker,
+  .music-artist {
+    text-align: center;
+  }
+
+  .music-controls {
+    justify-content: center;
+  }
+}

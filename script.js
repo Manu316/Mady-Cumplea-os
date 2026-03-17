@@ -263,3 +263,128 @@ loginLogo.addEventListener("click", function () {
     loginMessage.textContent = "Pista secreta desbloqueada.";
   }
 });
+
+const songs = [
+  {
+    title: "Reina Leona",
+    artist: "Madyson y los Therianes de la cumbia",
+    src: "music/audio/Reina_Leona.mp3",
+    cover: "music/covers/Reina_Leona.jpeg"
+  },
+  {
+    title: "Madyson Glow",
+    artist: "THERI-A",
+    src: "music/audio/Madyson_Glow.mp3",
+    cover: "music/covers/Madyson_Glow.jpeg"
+  },  
+  {
+    title: "Espíritu Animal",
+    artist: "Theria Beat",
+    src: "music/audio/Espiritu_Animal.mp3",
+    cover: "music/covers/Espiritu_Animal.jpeg"
+  },
+  {
+    title: "Corazón Valiente",
+    artist: "Banda Therian Sagrada",
+    src: "music/audio/Corazon_Valiente.mp3",
+    cover: "music/covers/Corazon_Valiente.jpeg"
+  },
+  {
+    title: "Flow Animal",
+    artist: "Bad Therian",
+    src: "music/audio/Flow_Animal.mp3",
+    cover: "music/covers/Flow_Animal.jpeg"
+  }                  
+];
+
+const audioPlayer = document.getElementById("audioPlayer");
+const musicCover = document.getElementById("musicCover");
+const musicTitle = document.getElementById("musicTitle");
+const musicArtist = document.getElementById("musicArtist");
+const playPauseBtn = document.getElementById("playPauseBtn");
+const prevSongBtn = document.getElementById("prevSongBtn");
+const nextSongBtn = document.getElementById("nextSongBtn");
+const musicProgress = document.getElementById("musicProgress");
+const currentTimeEl = document.getElementById("currentTime");
+const durationEl = document.getElementById("duration");
+
+let currentSongIndex = 0;
+let isPlaying = false;
+
+function loadSong(index) {
+  const song = songs[index];
+  audioPlayer.src = song.src;
+  musicCover.src = song.cover;
+  musicTitle.textContent = song.title;
+  musicArtist.textContent = song.artist;
+  musicProgress.value = 0;
+  currentTimeEl.textContent = "0:00";
+  durationEl.textContent = "0:00";
+}
+
+function playSong() {
+  audioPlayer.play();
+  isPlaying = true;
+  playPauseBtn.textContent = "⏸";
+  if (typeof addTerminalLog === "function") {
+    addTerminalLog(`> Reproduciendo archivo sonoro: ${songs[currentSongIndex].title}.`);
+  }
+}
+
+function pauseSong() {
+  audioPlayer.pause();
+  isPlaying = false;
+  playPauseBtn.textContent = "▶";
+}
+
+function togglePlayPause() {
+  if (isPlaying) {
+    pauseSong();
+  } else {
+    playSong();
+  }
+}
+
+function prevSong() {
+  currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+  loadSong(currentSongIndex);
+  playSong();
+}
+
+function nextSong() {
+  currentSongIndex = (currentSongIndex + 1) % songs.length;
+  loadSong(currentSongIndex);
+  playSong();
+}
+
+function formatTime(seconds) {
+  if (isNaN(seconds)) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+}
+
+playPauseBtn.addEventListener("click", togglePlayPause);
+prevSongBtn.addEventListener("click", prevSong);
+nextSongBtn.addEventListener("click", nextSong);
+
+audioPlayer.addEventListener("loadedmetadata", () => {
+  durationEl.textContent = formatTime(audioPlayer.duration);
+});
+
+audioPlayer.addEventListener("timeupdate", () => {
+  if (!audioPlayer.duration) return;
+  const progressPercent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+  musicProgress.value = progressPercent;
+  currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+});
+
+musicProgress.addEventListener("input", () => {
+  if (!audioPlayer.duration) return;
+  const seekTime = (musicProgress.value / 100) * audioPlayer.duration;
+  audioPlayer.currentTime = seekTime;
+});
+
+audioPlayer.addEventListener("ended", nextSong);
+
+loadSong(currentSongIndex);

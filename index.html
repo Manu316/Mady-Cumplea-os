@@ -213,6 +213,39 @@
       </section>
 
       <section class="card spacing-top">
+        <h3>Centro de monitoreo de audio incautado</h3>
+        <p class="section-text">
+          Archivos sonoros vinculados al expediente actual. Reproducción autorizada únicamente para fines de investigación.
+        </p>
+
+        <div class="music-player">
+          <div class="music-cover-wrapper">
+            <img id="musicCover" src="music/covers/cancion1.jpg" alt="Carátula actual" class="music-cover" />
+          </div>
+
+          <div class="music-info">
+            <p class="music-kicker">Archivo de audio clasificado</p>
+            <h4 id="musicTitle">Nombre de la canción</h4>
+            <p id="musicArtist" class="music-artist">Artista</p>
+
+            <div class="music-progress-wrapper">
+              <span id="currentTime">0:00</span>
+              <input type="range" id="musicProgress" value="0" min="0" max="100">
+              <span id="duration">0:00</span>
+            </div>
+
+            <div class="music-controls">
+              <button id="prevSongBtn" class="btn-secondary">⏮</button>
+              <button id="playPauseBtn" class="btn-primary">▶</button>
+              <button id="nextSongBtn" class="btn-secondary">⏭</button>
+            </div>
+          </div>
+
+          <audio id="audioPlayer"></audio>
+        </div>
+      </section>     
+       
+      <section class="card spacing-top">
         <h3>Material probatorio reservado</h3>
 
         <div class="gallery">
